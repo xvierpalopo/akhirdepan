@@ -1,135 +1,87 @@
-# Koreografi Motion & Efek Web (60fps Craft)
+# Koreografi Motion & Efek Web (60fps)
 
-Baca dokumen ini setiap kali menambahkan transisi, micro-interaction, gesture, atau efek visual bergerak. Sebelum menulis kode library animasi (`motion/react`, GSAP, Three.js, atau CSS modern), cek syntax terbarunya via **Context7 MCP** (atau **Fetch MCP** jika Context7 tidak aktif).
-
----
+Baca setiap menambah transisi/micro-interaction/gesture/efek gerak. Cek syntax terbaru library (`motion/react`, GSAP, Three.js) via **Context7** (fallback **Fetch**).
 
 ## Bagian A — 20 Aturan Timing, Easing & Fisika UI
 
-Gunakan nilai-nilai berikut sebagai baseline default:
+1. **Ease-out entrance:** cepat di awal, melambat saat tiba. `cubic-bezier(0.22, 1, 0.36, 1)` | Motion `ease: [0.22, 1, 0.36, 1]`.
+2. **Dropdown 150–250ms** (optimal `180ms`); > `300ms` lambat.
+3. **Stagger baris 30ms** (`staggerChildren: 0.03`), total stagger maks `250–300ms`.
+4. **Scale `0.97` saat press** pada semua tombol/kartu interaktif: `active:scale-[0.97] transition-transform duration-100` | `whileTap={{ scale: 0.97 }}`.
+5. **Stretch knob 12%:** thumb/toggle/pill yang bergerak cepat: squash-stretch maks `12%` searah gerak (`scaleX: 1.12, scaleY: 0.92`), kembali `1` saat berhenti.
+6. **Stagger saat detail settle:** setelah kontainer (kartu/modal) tiba, detail (judul → subjudul → aksi) muncul bertahap `30–50ms`.
+7. **Arc untuk perpindahan jauh** (item ke keranjang): lintasan melengkung (`offset-path` atau easing X/Y berbeda), bukan garis lurus.
+8. **Pulse konfirmasi sukses** (bayar, simpan, salin): sekali, `scale: [1, 1.04, 1]` atau ring `300–450ms`; tidak berdenyut terus.
+9. **Ease-in-out untuk move** elemen yang sudah di layar (reorder, tab indicator, sidebar collapse): `cubic-bezier(0.4, 0, 0.2, 1)`.
+10. **Popover mulai `0.95`:** `scale: 0.95` + `opacity: 0` → `1`/`1`; bukan dari `scale: 0`.
+11. **Enter from trigger:** `transform-origin` & offset awal `4–8px` dari arah pemicu.
+12. **Exit to trigger:** tutup menyusut (`0.95`) & bergeser tipis ke pemicu.
+13. **No bounce di UI harian** (tombol, menu, modal, form): pakai spring *critically damped* (`type: "spring", stiffness: 420, damping: 36, mass: 0.8`) atau `ease-out`.
+14. **Don't tween while held:** saat `pointerdown`/`whileDrag` ikuti pointer **1:1 tanpa tween**; spring/easing setelah `pointerup`.
+15. **Exit 20% lebih pendek** (masuk `200ms` → keluar `160ms`), easing cepat keluar.
+16. **Overlap old & new:** state lama keluar sambil baru masuk (crossfade / `AnimatePresence mode="popLayout"`), tanpa jeda kosong.
+17. **Masks untuk reveal & warna:** `clip-path` (`inset()`/`circle()`) atau `mask-image`, tanpa merusak layout.
+18. **Crossfade ikon + blur** (Copy→Check, Menu→Close, Sun→Moon): `opacity` + `scale 0.85→1` + `blur(2–4px)` selama `150–180ms`.
+19. **Rubber band** melewati batas drag/scroll: `dragElastic` `0.15–0.2`, kembali mulus saat lepas.
+20. **`layoutId` yang sama** untuk indikator tab, highlight pill, kartu→detail (atau `view-transition-name` yang sama).
 
-1. **Ease-out for entrances**
-   Elemen yang masuk ke layar harus cepat di awal dan melambat mulus saat tiba.
-   - CSS: `cubic-bezier(0.22, 1, 0.36, 1)` | Motion: `ease: [0.22, 1, 0.36, 1]`.
+## Bagian B — 20 Efek Dasar (pilih yang menambah kejelasan)
 
-2. **Dropdowns at 150–250ms**
-   Menu dropdown, select list, dan context menu harus responsif: buka dalam `150ms–250ms` (optimal `180ms`). Lebih dari `300ms` terasa lambat.
+| # | Efek | Kapan → Teknik | Batas |
+| :-- | :-- | :-- | :-- |
+| 1 | Zoom through | Masuk level lebih dalam → layer lama `1→1.08`+fade, baru `0.94→1` | Scale ≤ `1.15` |
+| 2 | Pop-in | Badge, toast, quick-action → `0.92→1`+opacity, `180ms` | Tanpa bounce |
+| 3 | Liquid transition | Indikator gooey antar kontrol → `layoutId` spring / `feGaussianBlur`+`feColorMatrix` | 1 kontrol fokus |
+| 4 | Count-up | Metrik nyata → interpolasi + `tabular-nums` + delta digit | Saat berubah / masuk viewport 1x |
+| 5 | Particles | Milestone besar → burst Canvas/DOM 18–30 partikel | Tanpa loop background |
+| 6 | Mask transition | Foto produk, section baru → `clip-path: inset(0 0 100% 0)→inset(0)` | GPU-composited |
+| 7 | Kinetic typography | Kata kunci hero → overflow hidden + `translateY(100%→0)` + stagger `30ms` | 1 headline utama |
+| 8 | Shape morph | Play/pause, menu/close → interpolasi `d` SVG / `border-radius` | Vertex SVG sama |
+| 9 | Parallax | Kedalaman latar vs konten → `animation-timeline: view()` / `useScroll`+`useTransform` | Shift `15–40px` |
+| 10 | Glitch | Tema cyber/dev/error → slice `clip-path` `80–150ms` | Terlarang korporat/medis/keuangan |
+| 11 | Burst | Like/bookmark → ring SVG `0.6→1.4`+opacity `1→0`, `260ms` | Aksi afektif positif |
+| 12 | Shape transition | Kartu→bar/panel → shared `layoutId` + `borderRadius` | `layout="position"` |
+| 13 | Typewriter | Demo prompt AI/terminal → reveal karakter + kursor kedip | Bukan body/heading statis |
+| 14 | Motion trail | Kecepatan elemen → ghost 2–3 lapis, opacity `0.25→0` | Mati di low-power/reduced-motion |
+| 15 | Flip | Kartu dua sisi → `preserve-3d`, `rotateY(180deg)`, `backface-visibility: hidden` | Kedua sisi terbaca, keyboard aman |
+| 16 | Liquid motion | Drag/pull-to-refresh → Bezier SVG mengikuti pointer | Lurus saat idle |
+| 17 | Line draw | Diagram alur, tanda tangan → `stroke-dashoffset` / `pathLength` | Proses 3–5 langkah |
+| 18 | Overshoot | Maskot/stempel/perayaan → `cubic-bezier(0.34, 1.56, 0.64, 1)`, `1→1.03→1` | Terlarang di kontrol harian (A.13) |
+| 19 | Light sweep | Kilau tombol/kartu premium → gradient miring `translateX(-100%→200%)` | Hover/loading saja |
+| 20 | Impact shake | Validasi gagal/PIN salah → `translateX([0,-6,6,-4,4,0])` `280ms` | Selalu + pesan error teks |
 
-3. **Stagger list rows by 30ms**
-   Berikan jeda berurutan `30ms` (`0.03s`) antar baris daftar saat muncul, dan batasi total durasi stagger maksimal `250ms–300ms` agar baris ke-15 tidak menunggu terlalu lama.
-   - Motion: `staggerChildren: 0.03`.
+## Bagian C — 10 Signature Website Effects
 
-4. **Scale to 0.97 on press**
-   Seluruh tombol, kartu interaktif, dan item klik wajib memberi respons taktil saat ditekan.
-   - CSS: `active:scale-[0.97] transition-transform duration-100` | Motion: `whileTap={{ scale: 0.97 }}`.
+> **Aturan:** maks **1–2 efek** per situs; **60fps** (`transform`, `opacity`, `clip-path`; animasi berat hanya di viewport via `IntersectionObserver`/`whileInView`); hormati **`prefers-reduced-motion`** (fallback statis/crossfade + `<MotionConfig reducedMotion="user">`).
 
-5. **Stretch moving knobs 12%**
-   Saat knob toggle, thumb slider, atau indikator pill bergerak cepat antar posisi, beri sedikit efek squash & stretch maks `12%` searah gerak (`scaleX: 1.12, scaleY: 0.92`) lalu kembali ke `1` saat berhenti.
+1. **Liquid cursor reveal:** layer alternatif terungkap mengikuti kursor (radial mask/blob SVG, *lerp*); nonaktif di sentuh (`(hover: hover) and (pointer: fine)`).
+2. **3D page flythrough:** scroll/section menembus sumbu Z (`perspective` + `translateZ`).
+3. **Object click momentum:** objek hero berputar/meluncur dengan momentum & redaman sesuai klik/tarik.
+4. **Particle disintegration:** gambar/state lama terurai jadi partikel (Canvas/WebGL ringan, sekali jalan).
+5. **Genie scroll:** preview/modal mengecil/memanjang halus ke/dari dock atau pemicu.
+6. **3D product flip:** putar objek/kartu di ruang 3D (`rotateX`/`rotateY` via pointer/tombol sudut pandang).
+7. **Hyperspace tunnel:** fokus radial singkat saat lompat mode/loading berat (hindari motion sickness).
+8. **Clip-path reveal:** pengungkapan editorial `clip-path` sinkron scroll progress (`useScroll` / `animation-timeline: scroll()`).
+9. **Cylinder carousel:** galeri silinder 3D (`rotateY` + `translateZ`), snap ke item tengah, keyboard/panah aksesibel.
+10. **Agentic build:** UI/kode/komponen tersusun langkah demi langkah, deterministik (produk AI/dev tools), tanpa teks acak.
 
-6. **Stagger as details settle**
-   Ketika kontainer utama (misal kartu atau modal) selesai bergerak ke posisi akhir, beri jeda bertahap `30ms–50ms` untuk elemen detail di dalamnya (judul -> subjudul -> tombol aksi) agar hierarki terbaca natural.
+## Bagian D — Motion Rhythm per Section
 
-7. **Arcs for object movement**
-   Objek yang berpindah jarak jauh di kanvas (misal item terbang ke keranjang belanja atau kartu berpindah kuadran) sebaiknya mengikuti lintasan melengkung (*arc*) menggunakan `offset-path` CSS atau kurva easing berbeda antara sumbu X dan Y, bukan garis lurus kaku.
+- **Library:** `motion/react` (penerus `framer-motion`); cek API via Context7.
+- **Tiap section utama ≥ 1 animasi bermakna:**
+  - **Hero:** 1 centerpiece motion (scroll-linked/entrance halus) + stagger teks `30ms`.
+  - **Konten/list:** `whileInView`, `viewport={{ once: true, amount: 0.2 }}`, `transform`+`opacity` saja, `ease-out`.
+  - **Interaktif (tab, dropdown, toggle, kartu):** `layoutId`, scale `0.97` saat press, `150–250ms`.
+- **Cancellable & accessible:** interupsi tak merusak state akhir/fokus; `prefers-reduced-motion: reduce` → state akhir tanpa gerak.
 
-8. **Pulse to confirm success**
-   Saat aksi penting berhasil (pembayaran, simpan data, salin link), tampilkan denyut halus satu kali (`scale: [1, 1.04, 1]` atau ring pulse `300ms–450ms`) pada ikon/badge status. Jangan berdenyut terus-menerus.
+## Bagian E — Living & Reactive Motion
 
-9. **Ease-in-out for moves**
-   Elemen yang sudah ada di layar dan berpindah tempat (reordering list, pergeseran tab indicator, sidebar collapse) wajib menggunakan `ease-in-out` (`cubic-bezier(0.4, 0, 0.2, 1)`).
+Dipakai bila user memilih **Intensitas Motion = Hidup** (Tahap 0) atau **Mode B**. Halaman tidak boleh terasa "mati" setelah entrance selesai. Semua pola: **60fps** (`transform`/`opacity` saja, `will-change` hanya pada elemen aktif), mati/statis di `prefers-reduced-motion`, pointer-effect hanya di `(hover: hover) and (pointer: fine)`.
 
-10. **Start popovers at 0.95**
-    Popover, tooltip, dan dialog tidak boleh membesar dari `scale: 0` (terlalu kartunis). Mulai dari `scale: 0.95` + `opacity: 0` menuju `scale: 1` + `opacity: 1`.
-
-11. **Enter from the trigger**
-    Setel `transform-origin` dan offset awal (`4px–8px`) mengarah dari posisi elemen pemicu (tombol yang diklik) sehingga jelas relasi sebab-akibatnya.
-
-12. **Exit to the trigger**
-    Saat ditutup, animasikan kembali menyusut (`0.95`) dan bergeser tipis menuju posisi pemicunya agar memori spasial pengguna tetap utuh.
-
-13. **No bounce on everyday UI**
-    Dilarang memakai spring memantul (`bounce > 0` / overshoot besar) pada tombol, menu, modal, atau form kontrol harian. Gunakan *critically damped spring* (`type: "spring", stiffness: 420, damping: 36, mass: 0.8`) atau `ease-out`.
-
-14. **Don't tween while held**
-    Saat elemen sedang ditekan atau di-drag (`pointerdown` / `whileDrag`), elemen wajib mengikuti pointer **1:1 tanpa delay tween/transition**. Baru aktifkan spring/easing setelah pointer dilepas (`pointerup`).
-
-15. **Make exits 20% shorter**
-    Animasi keluar tidak butuh perhatian penuh seperti animasi masuk. Jika durasi masuk `200ms`, buat durasi keluar `160ms` (20% lebih cepat) dengan easing cepat keluar.
-
-16. **Overlap old & new states**
-    Saat mengganti konten tab, langkah wizard, atau ikon status, buat state lama keluar sambil state baru masuk secara tumpang tindih (*crossfade / `AnimatePresence mode="popLayout"`*), hindari jeda kosong di tengah.
-
-17. **Masks for reveals & colour**
-    Gunakan `clip-path` (`inset(...)` / `circle(...)`) atau CSS `mask-image` untuk reveal teks, gambar, atau transisi perubahan warna tema/tombol yang tajam dan bersih tanpa merusak layout di sekitarnya.
-
-18. **Crossfade icons + blur**
-    Pergantian dua ikon dalam satu tombol (misal ikon Copy -> Check, Menu -> Close, Sun -> Moon) lebih mulus jika menggabungkan `opacity`, `scale` tipis (`0.85 -> 1`), dan `filter: blur(2px–4px)` selama `150ms–180ms`.
-
-19. **Rubber band past bounds**
-    Saat pengguna men-drag atau scroll melewati batas tepi kontainer, berikan tahanan elastis progresif (`dragElastic={0.15}`–`0.2`) lalu kembalikan ke batas dengan mulus saat dilepas.
-
-20. **Reuse the same `layoutId`**
-    Untuk indikator tab aktif, highlight pill, atau kartu yang melebar menjadi tampilan detail, gunakan `layoutId` yang sama di Motion (atau View Transitions API `view-transition-name` yang sama) agar transisi konteks terasa menyatu.
-
----
-
-## Bagian B — 20 Katalog Efek Motion Dasar
-
-Pilih hanya efek yang mendukung kejelasan informasi dan hierarki UI:
-
-| # | Nama Efek | Kapan Dipakai | Teknik Ringkas (CSS / Motion) | Batas Disiplin |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | **Zoom through** | Navigasi masuk ke level hierarki lebih dalam (folder/canvas) | Scale `1 -> 1.08` + fade out pada layer lama; `0.94 -> 1` pada layer baru | Hindari scale > `1.15` agar tidak pusing |
-| 2 | **Pop-in** | Munculnya badge notifikasi, toast, atau quick-action | Scale `0.92 -> 1` + opacity `0 -> 1` (`180ms` ease-out) | Jangan pakai bounce agresif |
-| 3 | **Liquid transition** | Perpindahan blob indikator atau SVG filter gooey antar kontrol aktif | `layoutId` spring atau SVG `feGaussianBlur` + `feColorMatrix` | Pakai sangat selektif pada 1 kontrol fokus |
-| 4 | **Count-up** | Menampilkan perubahan metrik angka nyata pada dashboard | Interpolasi angka + `tabular-nums` + animasi delta digit | Hanya saat angka memang berubah atau masuk viewport 1x |
-| 5 | **Particles** | Konfirmasi pencapaian milestone besar (checkout selesai, level up) | Canvas 2D / burst DOM ringan maksimal 18–30 partikel cepat | Dilarang loop terus-menerus di background |
-| 6 | **Mask transition** | Mengungkap foto produk, section baru, atau state split-view | `clip-path: inset(0 0 100% 0)` ke `inset(0 0 0% 0)` | Selalu GPU-composited (`clip-path`) |
-| 7 | **Kinetic typography** | Menggarisbawahi kata kunci utama di hero editorial | Reveal kata/baris via overflow hidden + `translateY(100% -> 0)` + stagger `30ms` | Maksimal pada 1 headline utama, jangan seluruh paragraf |
-| 8 | **Shape morph** | Ikon play/pause, menu/close, atau tombol menjadi loading pill | SVG path interpolation (`d` morph) atau animasi `border-radius` + ukuran | Jaga jumlah vertex SVG sama bila morph path |
-| 9 | **Parallax** | Memberi kedalaman halus antara layer visual latar dan konten utama | CSS Scroll-Driven `animation-timeline: view()` atau `useScroll` + `useTransform` | Shift maksimal `15–40px` agar tidak mengganggu bacaan |
-| 10 | **Glitch** | Aksen mikro untuk tema cyber/developer/error state spesifik | Offset slice `clip-path` singkat `80–150ms` pada hover/trigger | Terlarang untuk situs korporat/medis/keuangan |
-| 11 | **Burst** | Feedback klik tombol like/bookmark/favorit | Ring SVG `scale(0.6 -> 1.4)` + opacity `1 -> 0` dalam `260ms` | Gunakan hanya pada aksi afektif positif |
-| 12 | **Shape transition** | Kartu berubah bentuk menjadi bar atau panel detail | Shared `layoutId` dengan transisi `borderRadius` & dimensi | Pastikan teks di dalam tidak gepeng (`layout="position"`) |
-| 13 | **Typewriter** | Demo prompt AI, terminal CLI, atau simulator kode interaktif | Reveal karakter bertahap dengan kursor kedip terukur | Jangan pernah dipakai untuk body copy atau heading statis penting |
-| 14 | **Motion trail** | Menunjukkan kecepatan perpindahan elemen kanvas/pointer | Ghost frame 2–3 lapis dengan opacity menurun cepat (`0.25 -> 0`) | Matikan di perangkat low-power / reduced-motion |
-| 15 | **Flip** | Kartu dua sisi (depan-belakang: ringkasan vs detail/kode) | `transform-style: preserve-3d`, `rotateY(180deg)`, `backface-visibility: hidden` | Pastikan kedua sisi terbaca jelas & fokus keyboard aman |
-| 16 | **Liquid motion** | Gelombang atau elastisitas lembut saat drag/pull-to-refresh | Kurva Bezier SVG dinamis mengikuti posisi pointer drag | Kembalikan ke garis lurus saat idle |
-| 17 | **Line draw** | Diagram alur, tanda tangan, atau ilustrasi teknis garis | Animasi `stroke-dashoffset` dari `pathLength` ke `0` (atau Motion `pathLength`) | Cocok untuk alur proses 3–5 langkah |
-| 18 | **Overshoot** | Elemen maskot/stempel atau notifikasi perayaan khusus | Cubic-bezier `(0.34, 1.56, 0.64, 1)` ringan (`1 -> 1.03 -> 1`) | Terlarang di kontrol UI harian (Aturan A.13) |
-| 19 | **Light sweep** | Kilau halus melewati tombol/kartu premium saat hover atau skeleton loading | Pseudo-element gradient miring bergerak `translateX(-100% -> 200%)` | Jalankan saat hover/loading, jangan loop konstan di CTA statis |
-| 20 | **Impact shake** | Validasi input gagal atau PIN/password salah | `translateX([0, -6, 6, -4, 4, 0])` dalam `280ms` | Selalu pasangkan dengan pesan error teks yang jelas |
-
----
-
-## Bagian C — 10 Signature Website Effects (Anti-AI Slop)
-
-Efek berkarakter tinggi untuk membedakan produk dari template AI generik.
-
-> [!IMPORTANT]
-> **Aturan Ketat Penggunaan Signature Effects:**
-> 1. Pilih **maksimal 1–2 efek signature** per situs/aplikasi yang benar-benar selaras dengan identitas brand dan narasi produk.
-> 2. Wajib berjalan stabil di **60fps** (prioritaskan properti GPU-composited `transform`, `opacity`, `clip-path`; jalankan animasi berat hanya saat terlihat di viewport via `IntersectionObserver` / `whileInView`).
-> 3. Wajib menghormati **`prefers-reduced-motion: reduce`** (sediakan fallback statis/crossfade sederhana lewat CSS media query dan `<MotionConfig reducedMotion="user">`).
-
-1. **Liquid cursor reveal** — Lapisan visual alternatif atau detail tersembunyi terungkap mengikuti posisi kursor melalui radial mask / blob SVG yang terinterpolasi mulus (*lerp*). Nonaktifkan otomatis pada perangkat sentuh (`(hover: hover) and (pointer: fine)`).
-2. **3D page flythrough** — Transisi scroll atau perpindahan section menembus sumbu Z (`perspective` + `translateZ`) untuk menampilkan lapisan produk secara kronologis.
-3. **Object click momentum** — Objek fisik di hero/showcase berputar atau meluncur dengan fisika momentum dan redaman nyata sesuai arah dan kecepatan klik/tarik pengguna.
-4. **Particle disintegration** — Elemen gambar atau state lama terurai menjadi partikel presisi saat dihapus/ditutup atau bertransisi (Canvas/WebGL ringan, sekali jalan, non-blocking).
-5. **Genie scroll** — Elemen preview atau modal mengecil/memanjang secara terdistorsi halus menuju/dari dock atau tombol pemicu saat scroll atau minimize.
-6. **3D product flip** — Showcase produk interaktif yang memutar objek/kartu dalam ruang 3D (`rotateX`/`rotateY` berbasis pointer atau tombol sudut pandang) untuk memeriksa sisi produk.
-7. **Hyperspace tunnel** — Efek kedalaman fokus radial singkat saat melompat antar mode/dunia atau fase loading transisi berat; durasi singkat agar tidak memicu motion sickness.
-8. **Clip-path reveal** — Koreografi pengungkapan editorial berbasis `clip-path` geometris sinkron dengan scroll progress (`useScroll` / `animation-timeline: scroll()`).
-9. **Cylinder carousel** — Galeri item tersusun di permukaan silinder 3D (`rotateY` + `translateZ`) dengan snapping tegas ke item tengah dan kontrol keyboard/panah yang aksesibel.
-10. **Agentic build** — Visualisasi terstruktur yang memperlihatkan antarmuka/kode/komponen tersusun langkah demi langkah secara sinkron dan deterministik (cocok untuk produk AI/developer tools), tanpa teks acak membingungkan.
-
----
-
-## Bagian D — Section-by-Section Motion Rhythm (Wajib Hidup tapi Terkontrol)
-
-- **Library:** paket resmi **`motion`** (`motion/react`, penerus resmi `framer-motion`). Cek API terbarunya lewat **Context7 MCP**; jangan memakai repo contoh pihak ketiga yang usang.
-- **Tiap section utama** (Hero, Fitur/Layanan, Showcase/Interaktif, Bukti/Detail, Form/CTA) punya **minimal 1 animasi bermakna**, bukan halaman statis:
-  - **Hero:** 1 centerpiece motion (scroll-linked atau entrance halus) + stagger teks `30ms`.
-  - **Section konten/list:** scroll-triggered reveal (`whileInView`, `viewport={{ once: true, amount: 0.2 }}`) dengan `transform` & `opacity` saja, `ease-out`; dilarang bounce berlebihan.
-  - **Komponen interaktif (tab, dropdown, toggle, kartu):** micro-interaction presisi (`layoutId`, scale `0.97` saat press, `150–250ms`).
-- **Cancellable & accessible:** interaksi cepat yang memotong animasi sebelumnya tidak boleh merusak state akhir atau fokus; wajib hormati `prefers-reduced-motion: reduce` (render state akhir tanpa gerak).
+1. **Scroll-linked depth:** `useScroll({ target, offset })` + `useTransform` pada hero centerpiece/objek 3D: parallax (`y` `15–40px`), scale (`1→1.08`) atau rotate (`≤ 8°`); `useSpring` ringan agar tidak patah.
+2. **Pointer-reactive:**
+   - **3D tilt** kartu/objek utama: `rotateX`/`rotateY` kecil (`≤ 6–8°`) dari posisi pointer (`useMotionValue` + `useSpring`, `perspective: 800–1200px`); kembali netral saat pointer keluar.
+   - **Magnetic button** ringan: tarik `≤ 6–8px` ke arah kursor dalam radius dekat; hit area tidak bergeser.
+   - **Sorotan cahaya halus** mengikuti kursor (radial-gradient dengan `--x/--y` di kartu/hero, opasitas rendah). **Tanpa debug HUD/koordinat** di layar.
+3. **Subtle ambient idle:** objek 3D/hero mengambang/bernapas super pelan: siklus `6–10s`, `ease-in-out`, `repeat: Infinity, repeatType: "mirror"`, amplitudo kecil (`translateY ±6–10px`, `rotate ±1–2°`, `scale 1→1.02`). Jeda di luar viewport/tab tersembunyi; maks 1–2 elemen ambient per layar.
+4. **Batas:** pointer-effect berhenti saat drag (A.14); tilt/ambient tidak menutupi teks/CTA; ambient untuk **satu centerpiece**, bukan dekorasi tiap kartu (Anti-Slop #5).

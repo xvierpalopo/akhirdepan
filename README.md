@@ -1,8 +1,8 @@
-# akhirdepan v2.5
+# akhirdepan v2.6
 
 Skill SOP untuk Claude Code & Antigravity: membuat, mendesain ulang, dan mengaudit halaman web/UI/aplikasi frontend dengan standar anti-AI-slop, tipografi Top 3, fisika motion, UX ergonomis, zero debug leakage, copy budget, routing MCP gratis, serta guardrail produksi/legal. Otomatis mengaktifkan mode `ponytail`.
 
-Baru di v2.5: integrasi opsional `ui-ux-pro-max` (design system offline → `design-system/<slug>/MASTER.md`, `akhirdepan` tetap override untuk font/copy/motion/FigCraft/ponytail), galeri inspirasi tambahan (`awwwards.com`, `dribbble.com`, `21st.dev`), ritme motion per section dengan `motion/react`, dan butir resilient text/IME di UX hacks. Sebelumnya: Async Asset Prompt Handoff (v2.4), multi-source inspiration dan aset sementara easy-swap (v2.3).
+Baru di v2.6: **Tahap 0 — Creative Kickoff Menu** (5 pertanyaan cepat: gaya, FigCraft, inspirasi, aset 3D, intensitas motion; pilihan user wajib dieksekusi), **Multi-Asset 3D Prompt Pack** (3–5+ aset, `ASSETS_PROMPTS.md`, zero-rework wiring ke `public/assets/`), **Living & Reactive Motion** (scroll-linked, pointer-reactive, ambient idle), dan kompresi 7 file `references/` (~71 KB → <42 KB) tanpa membuang aturan. Sebelumnya: ui-ux-pro-max & galeri tambahan (v2.5), Async Asset Prompt Handoff (v2.4), multi-source inspiration (v2.3).
 
 Skill pendamping opsional: `ui-ux-pro-max` dan 5 skill Vercel (`vercel-react-best-practices`, `vercel-optimize`, `deploy-to-vercel`, `vercel-react-view-transitions`, `vercel-composition-patterns`).
 
@@ -10,7 +10,7 @@ Skill pendamping opsional: `ui-ux-pro-max` dan 5 skill Vercel (`vercel-react-bes
 
 ```
 akhirdepan/
-├── SKILL.md            # SOP 4 tahap + Definition of Done (<100 baris)
+├── SKILL.md            # SOP 5 tahap (0–4) + Definition of Done (<100 baris)
 └── references/         # dibaca bertahap (progressive disclosure)
     ├── mcp-routing-protocol.md
     ├── typography-and-art-direction.md

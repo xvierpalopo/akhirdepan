@@ -18,6 +18,7 @@ Setiap domain hanya memiliki satu jalur otoritatif (plus fallback gratis bila re
 
 ### Larangan Dependensi Berbayar & Duplikasi Tool Browser
 - **Tanpa Playwright MCP:** Claude Code sudah punya **Claude in Chrome**, Antigravity sudah punya **`chrome-devtools` MCP** dan **`browser-use`**. **Dilarang menambahkan atau mensyaratkan Playwright MCP** agar tidak memicu konflik tool dan pemborosan token context.
+- **Dilarang mengotomasi web UI chat AI yang butuh login** (`gemini.google.com`, ChatGPT, Midjourney web, dsb. lewat Chrome/`browser-use`) untuk men-generate gambar/aset: rapuh terhadap verifikasi akun, lambat, boros token, dan berisiko bagi privasi profil browser. Selalu pakai jalur **Async Asset Prompt Handoff** ([ui-anti-slop.md](./ui-anti-slop.md) Bagian 3) ke user; CLI/API media generation resmi (mis. `gemini-api-cli` di Antigravity) hanya bila user memintanya eksplisit **dan** kredensial API memang tersedia.
 - **Tanpa Layanan Berbayar / Freemium Ketat:** Dilarang meminta atau mengasumsikan MCP/akun berbayar (`60fps.design`, `21st.dev` Pro, item **crown/premium** MotionSites, dll). Seluruh standar visual dan timing motion sudah tertanam mandiri di [ui-anti-slop.md](./ui-anti-slop.md), [typography-and-art-direction.md](./typography-and-art-direction.md), dan [motion-choreography.md](./motion-choreography.md). Situs inspirasi publik yang bisa dibuka gratis boleh dikunjungi lewat Bagian 4.
 - Jika user memberi URL referensi publik secara langsung, baca isinya menggunakan **Fetch MCP** lokal.
 

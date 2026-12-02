@@ -62,9 +62,10 @@ Satu panggilan (`/akhirdepan`) mengaktifkan skill ini **sekaligus mode `ponytail
 
 ### Tahap 2 — Arsitektur Visual & UX
 1. Baca [typography-and-art-direction.md](./references/typography-and-art-direction.md), [ui-anti-slop.md](./references/ui-anti-slop.md), [copywriting-and-whitespace.md](./references/copywriting-and-whitespace.md) (**wajib**), dan [ux-psychology-and-hacks.md](./references/ux-psychology-and-hacks.md).
-2. Pilih **Mode A** (Sharp Business/Utility) atau **Mode B** (Creative/Editorial Showcase); font dari **Top 3** (Helvetica, Montserrat, Poppins), self-host; satu hero centerpiece.
-3. Tolak 12 pola AI Slop. **Zero debug/technical/placeholder leakage:** UI hanya berisi copy untuk pelanggan, dalam bahasa manusia dan di dalam copy budget.
-4. Terapkan 11 prinsip psikologi, 10 UX hacks, dan Bagian C (`overflow-x: clip`, textarea terkontrol, hero utuh dalam `100svh`, `autocomplete`, `theme-color`).
+2. **Aset kompleks (3D/GLB, sprite, foto realistis, video):** keluarkan **Asset Prompt Pack** (format, prompt Inggris siap salin, path drop-in) di awal build lalu lanjut coding; wiring ke path itu dengan fallback ringan. Dilarang mengotomasi web chat AI ber-login.
+3. Pilih **Mode A** (Sharp Business/Utility) atau **Mode B** (Creative/Editorial Showcase); font dari **Top 3** (Helvetica, Montserrat, Poppins), self-host; satu hero centerpiece.
+4. Tolak 12 pola AI Slop. **Zero debug/technical/placeholder leakage:** UI hanya berisi copy untuk pelanggan, dalam bahasa manusia dan di dalam copy budget.
+5. Terapkan 11 prinsip psikologi, 10 UX hacks, dan Bagian C (`overflow-x: clip`, textarea terkontrol, hero utuh dalam `100svh`, `autocomplete`, `theme-color`).
 
 ### Tahap 3 — Motion & Efek
 1. Baca [motion-choreography.md](./references/motion-choreography.md); cek API animasi terbaru via Context7/Fetch.
@@ -86,4 +87,5 @@ Satu panggilan (`/akhirdepan`) mengaktifkan skill ini **sekaligus mode `ponytail
 - [ ] Copy dalam budget, bahasa manusia, ruang kosong 35–45%, satu fokus per layar.
 - [ ] UX hacks tertanam; motion 60fps dan menghormati `prefers-reduced-motion`.
 - [ ] Jika memakai aset sementara: tabel **Aset yang Diperlukan dari User** (slot, arahan visual, rasio/resolusi min, path pengganti) ada di akhir chat, bukan di UI.
+- [ ] Aset kompleks: Asset Prompt Pack sudah dikirim, kode terhubung ke path drop-in (zero-rework), tanpa otomasi web chat AI.
 - [ ] Audit 17 edge-case + 19 keamanan/legal lolos; QA browser bersih.

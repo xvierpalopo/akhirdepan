@@ -111,6 +111,12 @@ Aturan aset (**Zero Empty Box**):
 - **Laporan "Aset yang Diperlukan dari User" wajib di akhir respons chat** (bukan di UI, komentar HTML produksi, atau `alt`) setiap kali ada aset sementara. Tabel ringkas dengan kolom: **Slot/Lokasi** | **Jenis & Arahan Visual** | **Rasio & Resolusi Minimum** | **Path File Pengganti**. Contoh: `Hero` | foto makro meja kerja, cahaya hangat | `3:2`, min `1600×1066px` | `public/images/hero.jpg`.
 - Spesifikasi teknis (rasio, ukuran, validasi) tetap diterapkan di kode, tidak pernah dijadikan teks di layar.
 
+**AI Asset Prompt Handoff & Parallel Workflow** (aset kompleks: objek 3D/GLB, sprite sheet animasi, foto makro/editorial realistis, tekstur WebGL, video intro, yang jauh lebih baik bila di-generate AI visual/3D daripada SVG paksaan):
+1. **Upfront Prompt Pack:** jika desain butuh aset kompleks yang akan dianimasikan dan user belum punya, keluarkan **Asset Prompt Pack segera setelah konsep disetujui atau di awal tahap build** (salin ke `ASSETS_PROMPTS.md` bila aset > 2), lalu **lanjutkan coding, animasi, dan QA** sambil user men-generate di AI pilihannya.
+2. Tiap item pack wajib berisi: **Target & Format** (PNG transparan/WebP/GLB/MP4, rasio, resolusi minimum) | **Prompt siap copy-paste** (bahasa Inggris; subjek, pencahayaan selaras palet, sudut kamera, isolasi background, mis. `isolated on solid neutral background for clean cutout` atau `orthographic front view` bila akan dianimasikan/dipotong jadi sprite) | **Path file drop-in** persis (mis. `public/assets/hero-lens.webp`).
+3. **Zero-Rework Wiring:** semua komponen dan animasi **sudah terhubung ke path tujuan** dengan fallback visual ringan (auto-fallback bila file belum ada; tanpa kotak kosong/ikon pecah). Saat user menaruh file di path itu, aset langsung terpasang dan ikut beranimasi tanpa bongkar kode.
+4. **Tetap bikin sendiri:** ikon UI sederhana, pola geometris ringan, dan diagram teknis minimalis cukup dibuat langsung dengan SVG bersih; jangan merepotkan user.
+
 Gate sebelum selesai: telusuri halaman di browser dan baca ulang semua teks terlihat; jika ada kalimat yang hanya bermakna bagi developer, hapus atau tulis ulang untuk pelanggan.
 
 ---

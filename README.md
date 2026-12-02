@@ -1,8 +1,8 @@
-# akhirdepan v2.3
+# akhirdepan v2.4
 
 Skill SOP untuk Claude Code & Antigravity: membuat, mendesain ulang, dan mengaudit halaman web/UI/aplikasi frontend dengan standar anti-AI-slop, tipografi Top 3, fisika motion, UX ergonomis, zero debug leakage, copy budget, routing MCP gratis, serta guardrail produksi/legal. Otomatis mengaktifkan mode `ponytail`.
 
-Baru di v2.3: sintesis inspirasi multi-sumber (2–3 galeri berbeda), aset sementara buatan agent tanpa kotak kosong (easy-swap), dan tabel "Aset yang Diperlukan dari User" di akhir chat.
+Baru di v2.4: Async Asset Prompt Handoff (Asset Prompt Pack lebih awal, wiring zero-rework ke path drop-in, kerja paralel) dan larangan otomasi web chat AI ber-login. Sebelumnya (v2.3): sintesis inspirasi multi-sumber dan aset sementara easy-swap.
 
 ## Struktur
 

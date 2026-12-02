@@ -6,7 +6,9 @@ Baca sebelum memilih font, skala tipe, palet, atau komposisi hero. Berlaku untuk
 
 ## 1. Font Prioritas Utama (Top Tier 1–3)
 
-Default: pilih **satu** dari tiga font ini sesuai karakter project. Selalu **self-host** (`.woff2`, `font-display: swap`, `<link rel="preload">` untuk bobot hero, subset Latin + Latin-Ext). Jangan memuat dari CDN pihak ketiga.
+**Default-First with Theme Escape Hatch:** Top 3 adalah default utama untuk mayoritas web modern/clean/bisnis; pilih **satu** sesuai karakter project. Font rekomendasi `MASTER.md` (`ui-ux-pro-max`) atau pairing lain **hanya boleh** bila tema project secara kuat tidak cocok dengan sans-serif bersih (mis. luxury/heritage serif, editorial, brutalist, dev-terminal). Setiap keluar dari Top 3: tetap **self-host**, dan jelaskan dalam **1 kalimat di laporan chat** mengapa tema itu butuh font alternatif.
+
+Selalu **self-host** (`.woff2`, `font-display: swap`, `<link rel="preload">` untuk bobot hero, subset Latin + Latin-Ext). Jangan memuat dari CDN pihak ketiga.
 
 | # | Font | Stack | Cocok untuk |
 | :-- | :-- | :-- | :-- |
@@ -44,7 +46,7 @@ Pilih mode di awal berdasarkan brief; tulis pilihannya di laporan chat (bukan di
 
 ## 4. Checklist Cepat
 
-- [ ] Font dari Top 3, self-host, preload bobot hero, fallback ber-`size-adjust`.
+- [ ] Font dari Top 3 (atau escape hatch tema + alasan 1 kalimat di chat), self-host, preload bobot hero, fallback ber-`size-adjust`.
 - [ ] Heading `0.95–1.1` / `-0.02em`; body nyaman dibaca.
 - [ ] Tanpa `#000`/`#fff` mentah; palet off-black + warm paper.
 - [ ] Ada satu hero centerpiece; mode A/B dipilih sadar.

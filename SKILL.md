@@ -64,7 +64,7 @@ Satu panggilan (`/akhirdepan`) mengaktifkan skill ini **sekaligus mode `ponytail
 ### Tahap 2 — Arsitektur Visual & UX
 1. Baca [typography-and-art-direction.md](./references/typography-and-art-direction.md), [ui-anti-slop.md](./references/ui-anti-slop.md), [copywriting-and-whitespace.md](./references/copywriting-and-whitespace.md) (**wajib**), dan [ux-psychology-and-hacks.md](./references/ux-psychology-and-hacks.md).
 2. **Aset kompleks (3D/GLB, sprite, foto realistis, video):** keluarkan **Asset Prompt Pack** (format, prompt Inggris siap salin, path drop-in) di awal build lalu lanjut coding; wiring ke path itu dengan fallback ringan. Dilarang mengotomasi web chat AI ber-login.
-3. Pilih **Mode A** (Sharp Business/Utility) atau **Mode B** (Creative/Editorial Showcase); font dari **Top 3** (Helvetica, Montserrat, Poppins), self-host; satu hero centerpiece.
+3. Pilih **Mode A** (Sharp Business/Utility) atau **Mode B** (Creative/Editorial Showcase); font default **Top 3** (Helvetica, Montserrat, Poppins), escape hatch hanya bila tema kuat tak cocok sans bersih (alasan 1 kalimat di chat), selalu self-host; satu hero centerpiece.
 4. Tolak 12 pola AI Slop. **Zero debug/technical/placeholder leakage:** UI hanya berisi copy untuk pelanggan, dalam bahasa manusia dan di dalam copy budget.
 5. Terapkan 11 prinsip psikologi, 10 UX hacks, dan Bagian C (`overflow-x: clip`, textarea terkontrol, hero utuh dalam `100svh`, `autocomplete`, `theme-color`).
 
@@ -84,7 +84,7 @@ Satu panggilan (`/akhirdepan`) mengaktifkan skill ini **sekaligus mode `ponytail
 
 - [ ] Kode seringkas ponytail, tanpa memangkas standar akhirdepan.
 - [ ] Routing MCP benar per platform; FigCraft Pre-Flight lulus bila dipakai; `MASTER.md` ui-ux-pro-max (bila dipakai) tidak melanggar precedence akhirdepan.
-- [ ] Font Top 3 self-host; Mode A/B dipilih sadar; ada hero centerpiece.
+- [ ] Font Top 3 (atau escape hatch beralasan) self-host; Mode A/B dipilih sadar; ada hero centerpiece.
 - [ ] Zero AI Slop, zero debug/technical/placeholder leakage, tanpa testimoni/angka karangan.
 - [ ] Copy dalam budget, bahasa manusia, ruang kosong 35–45%, satu fokus per layar.
 - [ ] UX hacks tertanam; tiap section punya motion bermakna (`motion/react`), 60fps, menghormati `prefers-reduced-motion`.

@@ -55,6 +55,7 @@ Ikuti urutan berikut pada setiap task web/aplikasi:
 0. **Tahap 0 — Live Inspiration (opsional):** Mode B atau user minta inspirasi? Jalankan SOP Bagian 4 sebelum mendesain.
 1. **Tahap 1 — Cek Kanvas & Docs:**
    - Ada tugas desain/baca kanvas? -> Jalankan **FigCraft Pre-Flight Check**. Jika offline, STOP dan kirim pesan standar.
+   - **`ui-ux-pro-max` (opsional, offline):** sebelum desain FigCraft/coding, jalankan `python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "<industri/topik>" --design-system --persist -p "<NamaProject>"` (jalankan dari root project; tanpa `-I`, script mengimpor modul sebelahnya) untuk membuat `design-system/<slug>/MASTER.md` (pola landing, style, palet industri, anti-pattern). Perlakukan sebagai masukan, bukan hukum. **Precedence:** `akhirdepan` selalu meng-override `ui-ux-pro-max` untuk font default Top 3 (kecuali user meminta pairing dari `MASTER.md`), copy budget & bahasa manusiawi, zero debug leakage, fisika motion, workflow FigCraft, dan keringkasan `ponytail`.
    - Butuh syntax API library terbaru? -> Panggil **Context7 MCP** (fallback ke **Fetch MCP** jika Context7 tidak tersedia atau ada URL spesifik).
 2. **Tahap 2 — Fondasi Komponen & Standar Modern:**
    - Baca [copywriting-and-whitespace.md](./copywriting-and-whitespace.md) sebelum menulis copy atau menata ruang.
@@ -85,6 +86,9 @@ Dipakai sebelum mendesain halaman baru, terutama **Mode B** ([typography-and-art
    | `godly.website` | Komposisi visual modern, tipografi bold, interaksi unik |
    | `minimal.gallery` / `siteinspire.com` | Disiplin whitespace, grid editorial, kesederhanaan mewah |
    | `land-book.com` / `curated.design` | Struktur landing page bisnis, kejelasan hierarki konten |
+   | `awwwards.com` | Art direction buatan manusia, scroll storytelling, interaksi kelas atas |
+   | `dribbble.com` | Komposisi visual, estetika UI, detail komponen dari desainer manusia (saring ulang lewat UX & copy budget akhirdepan) |
+   | `21st.dev` | Struktur hero section & komponen React/Tailwind modern gratis (akses publik via browser/fetch, tanpa MCP berbayar) |
 
 3. **Aturan Kombinasi Orisinal:** ambil kekuatan **berbeda** dari tiap referensi (mis. ritme layout & ruang kosong dari A, mekanik interaksi/scroll dari B, kontras permukaan/komposisi kartu dari C), lalu lebur jadi **satu arah desain kohesif** yang cocok dengan brand user. **Dilarang menjiplak 1:1** dari satu situs; jangan salin copy, logo, gambar, kode, atau aset aslinya.
 4. **Hemat kuota (`ponytail`):** maksimal **2–3 referensi terarah per task**; baca struktur (hero, tipografi, palet, ritme scroll, jenis motion), bukan menjelajah seluruh galeri.

@@ -122,3 +122,14 @@ Efek berkarakter tinggi untuk membedakan produk dari template AI generik.
 8. **Clip-path reveal** — Koreografi pengungkapan editorial berbasis `clip-path` geometris sinkron dengan scroll progress (`useScroll` / `animation-timeline: scroll()`).
 9. **Cylinder carousel** — Galeri item tersusun di permukaan silinder 3D (`rotateY` + `translateZ`) dengan snapping tegas ke item tengah dan kontrol keyboard/panah yang aksesibel.
 10. **Agentic build** — Visualisasi terstruktur yang memperlihatkan antarmuka/kode/komponen tersusun langkah demi langkah secara sinkron dan deterministik (cocok untuk produk AI/developer tools), tanpa teks acak membingungkan.
+
+---
+
+## Bagian D — Section-by-Section Motion Rhythm (Wajib Hidup tapi Terkontrol)
+
+- **Library:** paket resmi **`motion`** (`motion/react`, penerus resmi `framer-motion`). Cek API terbarunya lewat **Context7 MCP**; jangan memakai repo contoh pihak ketiga yang usang.
+- **Tiap section utama** (Hero, Fitur/Layanan, Showcase/Interaktif, Bukti/Detail, Form/CTA) punya **minimal 1 animasi bermakna**, bukan halaman statis:
+  - **Hero:** 1 centerpiece motion (scroll-linked atau entrance halus) + stagger teks `30ms`.
+  - **Section konten/list:** scroll-triggered reveal (`whileInView`, `viewport={{ once: true, amount: 0.2 }}`) dengan `transform` & `opacity` saja, `ease-out`; dilarang bounce berlebihan.
+  - **Komponen interaktif (tab, dropdown, toggle, kartu):** micro-interaction presisi (`layoutId`, scale `0.97` saat press, `150–250ms`).
+- **Cancellable & accessible:** interaksi cepat yang memotong animasi sebelumnya tidak boleh merusak state akhir atau fokus; wajib hormati `prefers-reduced-motion: reduce` (render state akhir tanpa gerak).

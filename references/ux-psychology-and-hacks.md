@@ -175,3 +175,7 @@ Setelah 10 hack ini, terapkan juga Bagian C (layout containment & browser polish
    - `touch-action: manipulation` pada kontrol interaktif.
    - `:focus-visible` yang jelas pada semua elemen interaktif.
 
+### C+. Resilient Text, Compact UI & IME
+- **Heading wrapping:** `text-wrap: balance` hanya progressive enhancement; layout tetap rapi saat teks membungkus alami di berbagai lebar layar, zoom, dan ukuran font.
+- **Chip/badge & truncation:** kumpulan tag membungkus rapi (*wrap*) atau memakai tombol `+n` yang bisa diklik. Bila teks terpaksa `truncate`, sediakan akses ke teks penuh untuk keyboard, pointer, dan touch. Makna badge tidak boleh bergantung pada warna saja.
+- **IME-safe Enter:** shortcut `Enter` / `Cmd+Enter` pada form wajib mengecek `!e.nativeEvent.isComposing` agar tidak submit paksa saat user mengetik dengan IME.

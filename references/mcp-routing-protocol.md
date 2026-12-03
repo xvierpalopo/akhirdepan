@@ -6,17 +6,20 @@ Orkestrasi MCP & skill: tanpa tabrakan tool, hemat token, **100% gratis**. URL p
 
 Satu jalur otoritatif per domain (+ fallback gratis). Jangan mencampur output dua tool untuk domain yang sama.
 
+**Urutan otoritas:** `CLAUDE.md`/`AGENTS.md` proyek > `akhirdepan` > skill UI lain. Baris tabel di bawah adalah **default** bila proyek belum menetapkan stack/design system sendiri.
+
 | Domain | Utama (Gratis) | Fallback | Aturan |
 | :--- | :--- | :--- | :--- |
 | Desain visual & canvas | **FigCraft MCP** (GUI auto-launch `:7979`) | Tidak ada (stop bila gagal) | Satu-satunya tool desain; jangan dicampur tool desain lain kecuali diminta. |
-| Komponen UI | Skill **`shadcn-ui`** (+ CLI/registry resmi) | Semantik lokal + Tailwind/Radix | Struktur komponen aksesibel (Dialog, Select, Table, Form, Toast); styling sesuai [ui-anti-slop.md](./ui-anti-slop.md). |
+| Komponen UI | Skill **`shadcn-ui`** (+ CLI/registry resmi) | Semantik lokal + Tailwind/Radix | Struktur komponen aksesibel (Dialog, Select, Table, Form, Toast); styling sesuai [ui-anti-slop.md](./ui-anti-slop.md). Default: bila proyek menetapkan library komponen/design system, ikuti proyek. |
+| Aset 3D/visual/media | Skill **`visualkan`** | ComfyUI lokal (opsional, atas izin user) | Prompt, format, wiring `public/assets/`; bukan web chat AI ber-login. |
 | Docs library & API | **Context7 MCP** | **Fetch MCP** | Docs terbaru (`motion/react`, GSAP, Tailwind, Next.js, React, Three.js). Fetch bila Context7 mati atau user beri URL spesifik. |
 | Performa & deploy React/Vercel | `vercel-react-best-practices`, `vercel-optimize`, `deploy-to-vercel` (+ `vercel-react-view-transitions`, `vercel-composition-patterns` bila relevan) | — | Hanya React/Next.js/Vercel; gaya/copy/motion tetap akhirdepan. `web-design-guidelines`, `writing-guidelines`, `react-native-guidelines` sengaja tidak dipasang. |
 | QA browser | Claude Code: **Claude in Chrome**. Antigravity: **`chrome-devtools`** | **`browser-use`** (Antigravity, multi-langkah) / audit statis | Tahap 4 + Live Inspiration (Bagian 4). Halaman statis cukup via Context7/Fetch, bukan browser tool. |
 
 ### Larangan
 - **Tanpa Playwright MCP** (sudah ada Claude in Chrome / `chrome-devtools` / `browser-use`; hindari konflik & pemborosan token).
-- **Dilarang mengotomasi web UI chat AI ber-login** (`gemini.google.com`, ChatGPT, Midjourney web, dsb.) untuk generate aset: rapuh, lambat, boros token, berisiko privasi profil. Pakai **Asset Prompt Pack** ([ui-anti-slop.md](./ui-anti-slop.md) Bagian 3c); CLI/API media resmi (mis. `gemini-api-cli`) hanya bila user minta **dan** kredensial tersedia.
+- **Dilarang mengotomasi web UI chat AI ber-login** (`gemini.google.com`, ChatGPT, Midjourney web, dsb.) untuk generate aset: rapuh, lambat, boros token, berisiko privasi profil. Pakai **Asset Prompt Pack** (skill `visualkan`); CLI/API media resmi (mis. `gemini-api-cli`) hanya bila user minta **dan** kredensial tersedia. **Pengecualian:** ComfyUI lokal/ComfyUI MCP (berjalan lokal, tanpa login) boleh atas izin user.
 - **Tanpa layanan berbayar/freemium ketat:** jangan minta/asumsikan MCP/akun berbayar (`60fps.design`, `21st.dev` Pro, item **crown/premium** MotionSites); standar visual & timing sudah tertanam di referensi ini. Situs inspirasi publik gratis boleh dikunjungi (Bagian 4).
 
 ## 2. FigCraft MCP (Wrapper `:7979`)
@@ -42,7 +45,7 @@ Bila FigCraft MCP error koneksi (`ECONNREFUSED`, `Connection refused`, `timeout`
 0. **Tahap 0 — Kickoff Menu** ([SKILL.md](../SKILL.md)): pilihan user menentukan jalur di bawah dan **wajib dieksekusi**.
 1. **Tahap 1 — Kanvas & Docs:**
    - Menyentuh kanvas → **FigCraft Pre-Flight**; offline → STOP + pesan standar.
-   - **`ui-ux-pro-max` (opsional, offline):** dari root project (tanpa `-I`; script mengimpor modul sebelahnya): `python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "<industri/topik>" --design-system --persist -p "<NamaProject>"` → `design-system/<slug>/MASTER.md` (pola landing, style, palet industri, anti-pattern). Masukan, bukan hukum. **`akhirdepan` selalu override** untuk: font Top 3 (font `MASTER.md`/pairing lain hanya via Escape Hatch di [typography-and-art-direction.md](./typography-and-art-direction.md) atau bila user minta), copy budget & bahasa manusiawi, zero leakage, fisika motion, workflow FigCraft, keringkasan `ponytail`.
+   - **`ui-ux-pro-max` (opsional, offline; lewati bila `CLAUDE.md`/`AGENTS.md` proyek sudah mendefinisikan design system, jangan `--persist` menimpanya):** dari root project (tanpa `-I`; script mengimpor modul sebelahnya): `python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "<industri/topik>" --design-system --persist -p "<NamaProject>"` → `design-system/<slug>/MASTER.md` (pola landing, style, palet industri, anti-pattern). Masukan, bukan hukum. **`akhirdepan` override** (di bawah design system proyek) untuk: font Top 3 (font `MASTER.md`/pairing lain hanya via Escape Hatch di [typography-and-art-direction.md](./typography-and-art-direction.md) atau bila user minta), copy budget & bahasa manusiawi, zero leakage, fisika motion, workflow FigCraft, keringkasan `ponytail`.
 2. **Tahap 2 — Fondasi:** [copywriting-and-whitespace.md](./copywriting-and-whitespace.md) sebelum copy/tata ruang; hormati `modern-web-guidance`; `shadcn-ui` + aturan [ui-anti-slop.md](./ui-anti-slop.md) & [ux-psychology-and-hacks.md](./ux-psychology-and-hacks.md).
 3. **Tahap 3 — Motion:** verifikasi API via Context7/Fetch; terapkan [motion-choreography.md](./motion-choreography.md).
 4. **Tahap 4 — QA browser nyata** (server lokal jalan; Claude in Chrome / `chrome-devtools` / `browser-use`): light & dark dengan **scroll sweep tiap section** (bukan hanya `y = 0`); desktop `1440x900`, mobile portrait `390x844`, landscape `844x390`; font `1.5x–2x` & string super panjang; empty/zero/error state; a11y dasar; nol `console.error`, `pageerror`, horizontal overflow (`scrollWidth > clientWidth`).

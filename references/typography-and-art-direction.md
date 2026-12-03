@@ -2,6 +2,8 @@
 
 ## 1. Font Top 3 (Default-First + Theme Escape Hatch)
 
+**Default bila proyek belum menetapkan font.** Jika `CLAUDE.md`/`AGENTS.md` proyek mendefinisikan font/skala tipe, pakai itu; aturan self-host, `size-adjust`, dan maks bobot tetap berlaku.
+
 Pilih **satu** sesuai karakter project. Font `MASTER.md` (`ui-ux-pro-max`) atau pairing lain **hanya** bila tema kuat tak cocok sans bersih (luxury/heritage serif, editorial, brutalist, dev-terminal); tetap **self-host** dan beri **1 kalimat alasan di chat**.
 
 **Self-host selalu:** `.woff2`, `font-display: swap`, `<link rel="preload">` bobot hero, subset Latin + Latin-Ext; tanpa CDN pihak ketiga.

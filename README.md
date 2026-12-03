@@ -1,12 +1,12 @@
-# akhirdepan v2.7
+# akhirdepan v2.8
 
 Skill SOP untuk Claude Code & Antigravity: membuat, mendesain ulang, dan mengaudit halaman web/UI/aplikasi frontend dengan standar anti-AI-slop, tipografi Top 3, fisika motion, UX ergonomis, zero debug leakage, copy budget, routing MCP gratis, serta guardrail produksi/legal. Otomatis mengaktifkan mode `ponytail`.
 
-Baru di v2.7: **Aset 3D jujur** — Tahap 0 opsi 4 jadi `4A` True Interactive 3D (`.glb`, viewer lazy-load + fallback 3D prosedural), `4B` 3D Studio Render (`.webp`, wajib kedalaman nyata/turntable, bukan geser datar), `4C` grafis UI bersih; **Inline Priority Batch** (3–5 prompt prioritas dicetak di chat sebelum kode UI, sisanya di `ASSETS_PROMPTS.md`); **Light/Dark parity seluruh halaman** + scroll sweep QA kedua mode; **fallback browser** untuk galeri inspirasi JS-heavy yang kosong lewat `fetch`.
+Baru di v2.8: **aset 3D/visual/media dipindah ke skill `visualkan`** (`4A/4B/4C`, Multi-Asset Prompt Pack, Inline Priority Batch, True 3D, ComfyUI lokal opsional); **urutan otoritas** `CLAUDE.md`/`AGENTS.md` proyek > `akhirdepan` > skill UI lain, dengan font Top 3, token, `shadcn-ui`/Tailwind, `ui-ux-pro-max --persist`, dan `motion/react` menjadi **default** bila proyek belum punya design system; **hook `manusiakan`** (Tahap 2.1 dan 4.3) dengan jaminan kutip/elipsis tipografis UI tetap utuh; pengecualian ComfyUI lokal pada larangan otomasi web-chat AI.
 
-Sebelumnya: Creative Kickoff Menu, Multi-Asset Prompt Pack, Living & Reactive Motion, kompresi `references/` (v2.6); ui-ux-pro-max & galeri tambahan (v2.5); Async Asset Prompt Handoff (v2.4); multi-source inspiration (v2.3).
+Sebelumnya: v2.7 (aset 3D jujur `4A/4B/4C`, Inline Priority Batch, Light/Dark parity + scroll sweep, fallback browser galeri JS-heavy); Creative Kickoff Menu, Multi-Asset Prompt Pack, Living & Reactive Motion, kompresi `references/` (v2.6); ui-ux-pro-max & galeri tambahan (v2.5); Async Asset Prompt Handoff (v2.4); multi-source inspiration (v2.3).
 
-Skill pendamping opsional: `ui-ux-pro-max` dan 5 skill Vercel (`vercel-react-best-practices`, `vercel-optimize`, `deploy-to-vercel`, `vercel-react-view-transitions`, `vercel-composition-patterns`).
+Skill pendamping opsional: `visualkan`, `manusiakan`, `ingatindong`, `ui-ux-pro-max` dan 5 skill Vercel (`vercel-react-best-practices`, `vercel-optimize`, `deploy-to-vercel`, `vercel-react-view-transitions`, `vercel-composition-patterns`).
 
 ## Struktur
 

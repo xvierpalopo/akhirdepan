@@ -4,6 +4,8 @@ Checklist sebelum wireframe/layout/warna/tipografi/aset/copy. Setiap section lol
 
 ## Bagian 1 — STRICT DO
 
+> **Default, bukan hukum:** #4 (`max-w-[65ch]`), #10 (grid 4/8), #11 (3 warna brand), #12 (satu gaya tombol) berlaku bila proyek belum punya design system/token. Bila `CLAUDE.md`/`AGENTS.md` proyek mendefinisikannya, token proyek menang.
+
 1. **Simple navigation:** terpindai 2 detik, maks 5–7 item level atas, label literal 1–2 kata ("Harga", "Kontak"); mobile: toggle jelas, fokus terjaga.
 2. **Clear headings:** satu `<h1>`, `<h2>`/`<h3>` berurutan tanpa lompat level; ukuran/bobot/jarak langsung menampakkan struktur saat scroll cepat.
 3. **Headline yang menyebut apa yang dikerjakan:** `<h1>` = produk, untuk siapa, hasil konkret, 1 kalimat. ✅ "Sistem Kasir & Inventori Multi-Cabang untuk Toko Ritel." ❌ "Empowering Next-Gen Commerce Excellence."
@@ -32,7 +34,7 @@ Checklist sebelum wireframe/layout/warna/tipografi/aset/copy. Setiap section lol
 11. **Grid 3 kartu repetitif:** dilarang landing = deretan section 3 kartu identik; variasikan (daftar terstruktur, perbandingan 2 kolom, preview interaktif, tabel spesifikasi, asimetris fungsional).
 12. **Section pengisi:** dilarang "Our Mission", "Why Choose Us" generik, "Newsletter" kosong; tiap section punya satu tujuan jelas.
 
-## Bagian 3 — Zero Leakage, Zero Empty Box & Asset Prompt Pack
+## Bagian 3 — Zero Leakage & Zero Empty Box
 
 ### 3a. Zero dev/debug/technical leakage
 Layar harus terasa produk rilis untuk pelanggan. Dilarang tampil di UI:
@@ -47,24 +49,12 @@ Layar harus terasa produk rilis untuk pelanggan. Dilarang tampil di UI:
 2. Tutup tiap slot dengan **aset sementara buatan agent** selaras tema/palet/proporsi: SVG/diagram presisi, Canvas/WebGL ringan, komposisi editorial, atau foto bebas lisensi yang pasti termuat.
 3. **Easy-Swap:** pusatkan di `public/images/` atau `src/data/assets.ts`, `aspect-ratio` terkunci; user cukup menimpa file.
 4. **Laporan "Aset yang Diperlukan dari User"** wajib di akhir chat (bukan UI/komentar HTML/`alt`): tabel **Slot** | **Jenis & Arahan Visual** | **Rasio & Resolusi Min** | **Path Pengganti**. Contoh: `Hero` | foto makro meja kerja, cahaya hangat | `3:2`, min `1600×1066` | `public/images/hero.jpg`.
-
-### 3c. Multi-Asset 3D / Asset Prompt Pack
-Untuk aset kompleks (objek 3D/GLB, sprite animasi, foto makro/editorial realistis, tekstur WebGL, video intro) yang lebih baik di-generate AI visual/3D daripada SVG paksaan. **Wajib penuh bila user memilih `4A` atau `4B` di Tahap 0.** Dilarang menyajikan SVG/gambar 2D datar yang digeser-geser sebagai "3D".
-1. **Rancang kebutuhan menyeluruh, bukan 1 aset:** 3, 4, 5+ aset, mis. hero 3D centerpiece, objek melayang pendukung, tekstur/background, ikon/kartu 3D per section.
-2. **Inline Priority Batch:** **cetak langsung di chat** 3–5 prompt aset prioritas utama (hero/centerpiece dulu) dalam blok kode siap copy (format `.glb`/`.webp`, rasio/orientasi, lighting, isolasi background, path `public/assets/...`) **sebelum** menulis kode UI; dilarang hanya menyembunyikannya di `ASSETS_PROMPTS.md`. Aset sekunder (mis. belasan thumbnail kecil) cukup di `ASSETS_PROMPTS.md` (root project) + fallback SVG rapi; lalu **lanjutkan coding, animasi, QA paralel**.
-3. **Tiap item memuat:**
-   - **Peran:** di section mana & fungsinya (hero, pendukung, background, kartu).
-   - **Format/rasio/resolusi:** WebP transparan/MP4, rasio, resolusi min; `.glb` (Y-up, pivot tengah, ≤ 5 MB, Draco/meshopt; Meshy/Tripo3D/Rodin/Blender).
-   - **Prompt Inggris siap copy-paste:** subjek, **lighting selaras palet**, sudut kamera, **isolasi background** (`isolated on solid neutral background for clean cutout`, atau `orthographic front view` bila akan dianimasikan/dipotong jadi sprite).
-   - **Nama file persis:** `public/assets/<nama-file>` (mis. `public/assets/hero-lens.webp`).
-4. **Zero-Rework Wiring:** komponen & animasi **sudah terhubung ke `public/assets/<nama-file>`** dengan fallback (auto-fallback bila file belum ada; tanpa kotak kosong/ikon pecah). Begitu user menaruh file, aset langsung tampil & ikut bergerak tanpa ubah kode. `.glb` → viewer lazy-load + **fallback 3D prosedural**; `.webp` → kedalaman nyata ([motion-choreography.md](./motion-choreography.md) Bagian F).
-5. **Buat sendiri:** ikon UI, pola geometris, diagram minimalis → SVG bersih.
-6. **Dilarang mengotomasi web chat AI ber-login**; CLI/API resmi hanya bila user minta dan kredensial tersedia.
+5. Aset 3D/visual kompleks (prompt, `.glb`, Depth Stage, ComfyUI lokal): skill **`visualkan`**.
 
 ## Bagian 4 — Quick Visual Audit Gate (semua harus YA)
 
 0. Nol debug HUD, label teknis/nama aturan, `[PLACEHOLDER]` di layar?
 1. Tanpa warna & gambar (wireframe hitam-putih rata kiri), struktur, headline, CTA terpahami dalam 5 detik?
 2. Nol testimoni karangan, statistik palsu, buzzword kosong?
-3. Palet maks 3 warna brand + netral?
+3. Palet maks 3 warna brand + netral (default; token proyek menang)?
 4. Bebas purple gradient klise, glow blur generik, grid 3 kolom repetitif?

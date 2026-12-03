@@ -67,7 +67,7 @@ Baca setiap menambah transisi/micro-interaction/gesture/efek gerak. Cek syntax t
 
 ## Bagian D — Motion Rhythm per Section
 
-- **Library:** `motion/react` (penerus `framer-motion`); cek API via Context7.
+- **Library:** `motion/react` (penerus `framer-motion`) sebagai **default**; bila proyek sudah memakai library motion lain, ikuti proyek. Cek API via Context7.
 - **Tiap section utama ≥ 1 animasi bermakna:**
   - **Hero:** 1 centerpiece motion (scroll-linked/entrance halus) + stagger teks `30ms`.
   - **Konten/list:** `whileInView`, `viewport={{ once: true, amount: 0.2 }}`, `transform`+`opacity` saja, `ease-out`.
@@ -86,10 +86,4 @@ Dipakai bila user memilih **Intensitas Motion = Hidup** (Tahap 0) atau **Mode B*
 3. **Subtle ambient idle:** objek 3D/hero mengambang/bernapas super pelan: siklus `6–10s`, `ease-in-out`, `repeat: Infinity, repeatType: "mirror"`, amplitudo kecil (`translateY ±6–10px`, `rotate ±1–2°`, `scale 1→1.02`). Jeda di luar viewport/tab tersembunyi; maks 1–2 elemen ambient per layar.
 4. **Batas:** pointer-effect berhenti saat drag (A.14); tilt/ambient tidak menutupi teks/CTA; ambient untuk **satu centerpiece**, bukan dekorasi tiap kartu (Anti-Slop #5).
 
-## Bagian F — True 3D & Kedalaman Nyata (`4A`/`4B`)
-
-Dilarang "3D" palsu: SVG/gambar 2D datar yang hanya digeser kiri-kanan.
-
-1. **`4A` `.glb`:** lazy-load viewer (`React.lazy`/`import()`, mount saat masuk viewport): `<model-viewer>` atau R3F `<Canvas>` + `drei` (`useGLTF`, `Environment`, `ContactShadows`). `rotation.y` ← `scrollYProgress` (spring) + drag berinersia; tilt pointer `≤ 8°`; `dpr ≤ 2`; `frameloop="demand"` saat idle/di luar viewport; `prefers-reduced-motion` → pose statis tanpa auto-rotate; poster ringan sebelum model siap.
-2. **Fallback prosedural (`.glb` belum ada):** geometri 3D asli (`Lathe`/`Cylinder`/`Torus`/`RoundedBox`) + `MeshPhysicalMaterial` + lampu key/rim + environment & bayangan lembut, bergerak seperti `.glb`. Dilarang SVG/CSS 2D gepeng sebagai pengganti.
-3. **`4B` `.webp`:** `perspective: 800–1200px` + `rotateX/Y ≤ 8°` dari pointer/scroll; bayangan kontak bergeser berlawanan; lapisan specular/kilau (gradient + `mix-blend-mode: screen`) bergerak lebih cepat dari objek; parallax 2–3 lapis (objek, bayangan, latar). Atau *turntable* 24–48 frame yang di-scrub scroll (preload bertahap, `<canvas>`).
+Kedalaman 3D nyata untuk aset `.glb`/render (`4A`/`4B`): skill **`visualkan`**. Tilt/perspective CSS di Bagian C dan E tetap di sini.

@@ -19,9 +19,8 @@ Lebih dari batas → potong (bukan perkecil font); detail pindah ke akordeon/bar
 
 ## 2. Human-First Language
 
-- Bahasa sehari-hari hangat dan langsung; fokus **hasil bagi pengguna**, bukan cara kerja alat.
-- Headline & deskripsi utama tanpa jargon alat/proses (nama alat ukur, parameter, istilah internal); detail teknis kredibel boleh sebagai **detail sekunder ringkas**.
-- Hindari kata kosong ("mudah", "cepat", "terbaik", "revolusioner", "terpercaya") tanpa bukti; ganti fakta pendek spesifik dan benar.
+- Bahasa sehari-hari hangat dan langsung; fokus **hasil bagi pengguna**, bukan cara kerja alat; jargon alat/proses hanya sebagai detail sekunder ringkas.
+- Kata kosong/klise AI ("mudah", "cepat", "terbaik", "revolusioner", "terpercaya") ditangani skill **`manusiakan`** bila aktif; bila tidak, ganti dengan fakta pendek spesifik dan benar.
 - ❌ "Kalibrasi kolimator optik dengan dial gauge" → ✅ "Fokus kamera Anda kembali tajam."
 
 ## 3. Whitespace
@@ -33,7 +32,7 @@ Lebih dari batas → potong (bukan perkecil font); detail pindah ke akordeon/bar
 
 ## 4. Tipografi Halus & Format
 
-- Kutip/apostrof tipografis (“ ” ‘ ’), elipsis `…`, `&nbsp;` antara angka dan satuan.
+- Kutip/apostrof tipografis (“ ” ‘ ’), elipsis `…`, `&nbsp;` antara angka dan satuan. Ini disengaja: `manusiakan` **tidak boleh** menormalkannya ke ASCII pada teks UI.
 - Angka, mata uang, tanggal via `Intl.NumberFormat` / `Intl.DateTimeFormat` + locale yang sesuai:
   ```ts
   new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(250000);
@@ -45,3 +44,4 @@ Lebih dari batas → potong (bukan perkecil font); detail pindah ke akordeon/bar
 - [ ] Tanpa klaim kosong.
 - [ ] 35–45% ruang kosong, satu fokus per layar, measure 45–60ch.
 - [ ] Kutip/elipsis tipografis; angka & tanggal via `Intl`.
+- [ ] Teks UI sudah lewat `manusiakan` (bila aktif) tanpa merusak budget dan tipografi.

@@ -1,8 +1,10 @@
-# akhirdepan v2.6
+# akhirdepan v2.7
 
 Skill SOP untuk Claude Code & Antigravity: membuat, mendesain ulang, dan mengaudit halaman web/UI/aplikasi frontend dengan standar anti-AI-slop, tipografi Top 3, fisika motion, UX ergonomis, zero debug leakage, copy budget, routing MCP gratis, serta guardrail produksi/legal. Otomatis mengaktifkan mode `ponytail`.
 
-Baru di v2.6: **Tahap 0 — Creative Kickoff Menu** (5 pertanyaan cepat: gaya, FigCraft, inspirasi, aset 3D, intensitas motion; pilihan user wajib dieksekusi), **Multi-Asset 3D Prompt Pack** (3–5+ aset, `ASSETS_PROMPTS.md`, zero-rework wiring ke `public/assets/`), **Living & Reactive Motion** (scroll-linked, pointer-reactive, ambient idle), dan kompresi 7 file `references/` (~71 KB → <42 KB) tanpa membuang aturan. Sebelumnya: ui-ux-pro-max & galeri tambahan (v2.5), Async Asset Prompt Handoff (v2.4), multi-source inspiration (v2.3).
+Baru di v2.7: **Aset 3D jujur** — Tahap 0 opsi 4 jadi `4A` True Interactive 3D (`.glb`, viewer lazy-load + fallback 3D prosedural), `4B` 3D Studio Render (`.webp`, wajib kedalaman nyata/turntable, bukan geser datar), `4C` grafis UI bersih; **Inline Priority Batch** (3–5 prompt prioritas dicetak di chat sebelum kode UI, sisanya di `ASSETS_PROMPTS.md`); **Light/Dark parity seluruh halaman** + scroll sweep QA kedua mode; **fallback browser** untuk galeri inspirasi JS-heavy yang kosong lewat `fetch`.
+
+Sebelumnya: Creative Kickoff Menu, Multi-Asset Prompt Pack, Living & Reactive Motion, kompresi `references/` (v2.6); ui-ux-pro-max & galeri tambahan (v2.5); Async Asset Prompt Handoff (v2.4); multi-source inspiration (v2.3).
 
 Skill pendamping opsional: `ui-ux-pro-max` dan 5 skill Vercel (`vercel-react-best-practices`, `vercel-optimize`, `deploy-to-vercel`, `vercel-react-view-transitions`, `vercel-composition-patterns`).
 

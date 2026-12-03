@@ -49,15 +49,15 @@ Layar harus terasa produk rilis untuk pelanggan. Dilarang tampil di UI:
 4. **Laporan "Aset yang Diperlukan dari User"** wajib di akhir chat (bukan UI/komentar HTML/`alt`): tabel **Slot** | **Jenis & Arahan Visual** | **Rasio & Resolusi Min** | **Path Pengganti**. Contoh: `Hero` | foto makro meja kerja, cahaya hangat | `3:2`, min `1600×1066` | `public/images/hero.jpg`.
 
 ### 3c. Multi-Asset 3D / Asset Prompt Pack
-Untuk aset kompleks (objek 3D/GLB, sprite animasi, foto makro/editorial realistis, tekstur WebGL, video intro) yang lebih baik di-generate AI visual/3D daripada SVG paksaan. **Wajib penuh bila user memilih `Aset Visual / 3D = Ya` di Tahap 0.**
+Untuk aset kompleks (objek 3D/GLB, sprite animasi, foto makro/editorial realistis, tekstur WebGL, video intro) yang lebih baik di-generate AI visual/3D daripada SVG paksaan. **Wajib penuh bila user memilih `4A` atau `4B` di Tahap 0.** Dilarang menyajikan SVG/gambar 2D datar yang digeser-geser sebagai "3D".
 1. **Rancang kebutuhan menyeluruh, bukan 1 aset:** 3, 4, 5+ aset, mis. hero 3D centerpiece, objek melayang pendukung, tekstur/background, ikon/kartu 3D per section.
-2. **Keluarkan seluruh prompt lebih awal di chat dan simpan di `ASSETS_PROMPTS.md`** (root project) segera setelah konsep disetujui/awal build — lalu **lanjutkan coding, animasi, QA paralel** sementara user generate di AI pilihannya.
+2. **Inline Priority Batch:** **cetak langsung di chat** 3–5 prompt aset prioritas utama (hero/centerpiece dulu) dalam blok kode siap copy (format `.glb`/`.webp`, rasio/orientasi, lighting, isolasi background, path `public/assets/...`) **sebelum** menulis kode UI; dilarang hanya menyembunyikannya di `ASSETS_PROMPTS.md`. Aset sekunder (mis. belasan thumbnail kecil) cukup di `ASSETS_PROMPTS.md` (root project) + fallback SVG rapi; lalu **lanjutkan coding, animasi, QA paralel**.
 3. **Tiap item memuat:**
    - **Peran:** di section mana & fungsinya (hero, pendukung, background, kartu).
-   - **Format/rasio/resolusi:** PNG transparan/WebP/GLB/MP4, rasio, resolusi min.
+   - **Format/rasio/resolusi:** WebP transparan/MP4, rasio, resolusi min; `.glb` (Y-up, pivot tengah, ≤ 5 MB, Draco/meshopt; Meshy/Tripo3D/Rodin/Blender).
    - **Prompt Inggris siap copy-paste:** subjek, **lighting selaras palet**, sudut kamera, **isolasi background** (`isolated on solid neutral background for clean cutout`, atau `orthographic front view` bila akan dianimasikan/dipotong jadi sprite).
    - **Nama file persis:** `public/assets/<nama-file>` (mis. `public/assets/hero-lens.webp`).
-4. **Zero-Rework Wiring:** komponen & animasi (hover tilt, scroll zoom, parallax, floating) **sudah terhubung ke `public/assets/<nama-file>`** dengan fallback ringan (auto-fallback bila file belum ada; tanpa kotak kosong/ikon pecah). Begitu user menaruh file di path itu, aset langsung tampil & beranimasi tanpa ubah kode.
+4. **Zero-Rework Wiring:** komponen & animasi **sudah terhubung ke `public/assets/<nama-file>`** dengan fallback (auto-fallback bila file belum ada; tanpa kotak kosong/ikon pecah). Begitu user menaruh file, aset langsung tampil & ikut bergerak tanpa ubah kode. `.glb` → viewer lazy-load + **fallback 3D prosedural**; `.webp` → kedalaman nyata ([motion-choreography.md](./motion-choreography.md) Bagian F).
 5. **Buat sendiri:** ikon UI, pola geometris, diagram minimalis → SVG bersih.
 6. **Dilarang mengotomasi web chat AI ber-login**; CLI/API resmi hanya bila user minta dan kredensial tersedia.
 

@@ -40,6 +40,7 @@
    `textarea { resize: vertical; width: 100%; max-width: 100%; min-height: 6rem; max-height: 20rem; }`
 4. **Above-the-fold integrity:** headline, CTA, info utama hero utuh dalam `100svh` di 1280×720 & 1440×900; navbar selaras tema hero; overlay/kartu mengambang *fade out* bersih sebelum fase scroll/zoom utama.
 5. **Browser & form polish:** `color-scheme: light dark` + `<meta name="theme-color">` (per skema bila perlu); `autocomplete` tepat (`name`, `email`, `tel`, `street-address`, dst.); `touch-action: manipulation` di kontrol interaktif; `:focus-visible` jelas di semua elemen interaktif.
+6. **Light/Dark parity seluruh halaman:** semua section (hero, konten, showcase, pricing/spec, modal, sticky bar, footer) memakai token semantik (`--bg`, `--surface`, `--text`, `--muted`, `--border`) yang berbalik konsisten; tidak ada section nyangkut gelap/terang tak sengaja. *Inverted contrast band* yang disengaja tetap wajib AA (`4.5:1` teks normal, `3:1` teks besar/ikon) + batas rapi dengan section atas/bawah di **kedua mode**. Di `y = 0` headline tidak boleh terpotong navbar (`padding-top` ≥ tinggi navbar).
 
 ### C+. Resilient Text, Compact UI & IME
 - `text-wrap: balance` hanya progressive enhancement; layout tetap rapi saat teks membungkus di berbagai lebar/zoom/ukuran font.

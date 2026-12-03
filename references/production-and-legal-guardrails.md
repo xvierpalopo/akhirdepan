@@ -7,7 +7,7 @@ Jalankan **sebelum menyatakan selesai/siap rilis**; bila server lokal & browser 
 1. **Bad connection:** UI beku/spinner abadi → loading state, `AbortSignal.timeout`, tombol "Coba Lagi", banner offline.
 2. **Big text:** meluber/terpotong saat font `20–24px+`/200% → `rem`/`em`, `min-h-[...]` bukan `h-[...]`, teks boleh wrap.
 3. **Save is lost:** form panjang hilang saat refresh/tutup tab → autosave draft `localStorage`/`sessionStorage` (non-sensitif) dan/atau `beforeunload` + guard navigasi saat `isDirty`.
-4. **Dark mode:** teks gelap di latar gelap, border hilang, SVG hitam, FOUC putih → audit semua permukaan/teks/border/placeholder/grafik/SVG di light & dark, kontras WCAG AA (`4.5:1`), anti-FOUC script.
+4. **Dark mode:** teks gelap di latar gelap, border hilang, SVG hitam, FOUC putih → audit semua permukaan/teks/border/placeholder/grafik/SVG di light & dark, kontras WCAG AA (`4.5:1`), anti-FOUC script. **Full-scroll sweep:** scroll *setiap* section atas→bawah di Light **dan** Dark (bukan hanya `y = 0`): cari section nyangkut gelap/terang, teks redup/hilang, batas kasar, headline terpotong navbar.
 5. **Charged twice:** klik bayar dua kali → `disabled` + loading dan **`Idempotency-Key` per sesi checkout** divalidasi server (duplikat = transaksi sama).
 6. **Back wipes it:** filter/tab/pagination/multi-step hilang saat Back → sinkron ke **URL search params** (`?tab=&q=&page=`) atau history state.
 7. **Long name:** 80+ karakter tanpa spasi memecah flex/grid → `min-w-0`, `truncate`, `line-clamp-2/3`, `break-words` (`overflow-wrap: anywhere`) untuk URL/ID.

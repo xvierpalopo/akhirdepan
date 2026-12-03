@@ -10,7 +10,7 @@ description: >-
   automatically. Works in Claude Code and Antigravity.
 ---
 
-# akhirdepan v2.6 — Frontend, Design & Production Craft SOP
+# akhirdepan v2.7 — Frontend, Design & Production Craft SOP
 
 `/akhirdepan` mengaktifkan skill ini **sekaligus mode `ponytail`**. **Progressive Disclosure:** baca hanya referensi yang relevan dengan tahap saat ini.
 
@@ -22,8 +22,8 @@ description: >-
 | Sebelum memilih font, palet, hero | [typography-and-art-direction.md](./references/typography-and-art-direction.md) | Font Top 3, skala tipe, Mode A/B |
 | Sebelum layout, warna, aset | [ui-anti-slop.md](./references/ui-anti-slop.md) | 12 DO, 12 DON'T, zero leakage, Asset Prompt Pack |
 | Sebelum copy & tata ruang (Tahap 2, wajib) | [copywriting-and-whitespace.md](./references/copywriting-and-whitespace.md) | Copy budget, whitespace 35–45%, `Intl` |
-| Sebelum interaksi, form, state | [ux-psychology-and-hacks.md](./references/ux-psychology-and-hacks.md) | 11 hukum UX, 10 hacks, containment |
-| Saat menambah transisi/animasi | [motion-choreography.md](./references/motion-choreography.md) | 20 aturan fisika, efek, Living Motion |
+| Sebelum interaksi, form, state | [ux-psychology-and-hacks.md](./references/ux-psychology-and-hacks.md) | 11 hukum UX, 10 hacks, containment, Light/Dark parity |
+| Saat menambah transisi/animasi | [motion-choreography.md](./references/motion-choreography.md) | 20 aturan fisika, efek, Living Motion, True 3D |
 | Sebelum menyatakan selesai | [production-and-legal-guardrails.md](./references/production-and-legal-guardrails.md) | 17 skenario produksi, 19 risiko keamanan/legal |
 
 ---
@@ -45,24 +45,27 @@ description: >-
 ## SOP 5 Tahap
 
 ### Tahap 0 — Creative Kickoff Menu (1 Pesan Cepat)
-Sebelum memilih Mode atau menggambar apa pun, kirim **satu blok menu** (maks 5 pertanyaan bernomor; user cukup balas mis. `1B, 2 Ya, 3 Ya, 4 3D, 5 Hidup`). **Lewati hanya** bila user sudah menjawab semuanya di prompt awal atau minta "langsung jalan"; jawaban sebagian → tanyakan sisanya saja.
+Sebelum memilih Mode atau menggambar apa pun, kirim **satu blok menu** (maks 5 pertanyaan bernomor; user cukup balas mis. `1B, 2 Ya, 3 Ya, 4A, 5 Hidup`). **Lewati hanya** bila user sudah menjawab semuanya di prompt awal atau minta "langsung jalan"; jawaban sebagian → tanyakan sisanya saja.
 1. **Gaya Visual:** `A` Clean Utility atau `B` Editorial / Showcase berkarakter?
 2. **Canvas FigCraft:** desain dulu di FigCraft (`:7979`) untuk approval layout, atau langsung kode?
 3. **Inspirasi Luar:** cari & kombinasikan 2–3 referensi nyata (`21st.dev`, `motionsites.ai` gratis, `awwwards`, `dribbble`, `land-book`) atau cukup `ui-ux-pro-max`?
-4. **Aset Visual / 3D:** perlu **Asset Prompt Pack** (agent rancang 3–5+ aset 3D/foto/video; user generate di AI lain & drop ke `public/assets/` paralel) atau cukup grafis UI bersih?
+4. **Aset Visual / 3D** (user generate di AI lain & drop ke `public/assets/` paralel; dilarang SVG/gambar 2D datar yang digeser sebagai "3D"):
+   - `4A` **True Interactive 3D** (`.glb`/`.gltf`): viewer ringan lazy-load (`@google/model-viewer` atau `@react-three/fiber` + `drei`), kamera/objek berputar mengikuti scroll/drag, studio lighting, **fallback 3D prosedural** (geometri 3D asli berpencahayaan, bukan SVG gepeng) sampai `public/assets/*.glb` (Meshy/Tripo3D/Rodin/Blender) di-drop.
+   - `4B` **3D Studio Render** (`.webp`/image sequence): wajib kedalaman nyata (`perspective` + `rotateX/Y` pointer/scroll, bayangan dinamis, specular) atau turntable frame sequence; dilarang hanya geser kiri-kanan.
+   - `4C` **Grafis UI bersih**, hanya bila user tidak minta 3D.
 5. **Intensitas Motion:** `Minimalis` (entrance + klik) atau `Hidup` (scroll-linked, pointer-reactive/tilt, ambient halus)?
 
-**Aturan eksekusi (kontrak):** pilihan user **WAJIB benar-benar dieksekusi**; dilarang diam-diam melompatinya demi hemat token. `1A/1B` → Mode A/B. `2 Ya` → pre-flight + desain di FigCraft + minta approval sebelum kode. `3 Ya` → buka & baca referensi sungguhan (Tahap 1.4). `4 Ya` → Asset Prompt Pack penuh ([ui-anti-slop.md](./references/ui-anti-slop.md) Bagian 3). `5 Hidup` (atau Mode B) → Living & Reactive Motion ([motion-choreography.md](./references/motion-choreography.md) Bagian E).
+**Aturan eksekusi (kontrak):** pilihan user **WAJIB benar-benar dieksekusi**; dilarang diam-diam melompatinya demi hemat token. `1A/1B` → Mode A/B. `2 Ya` → pre-flight + desain di FigCraft + minta approval sebelum kode. `3 Ya` → buka & baca referensi sungguhan (Tahap 1.4). `4A/4B` → **cetak 3–5 prompt prioritas langsung di chat sebelum menulis kode UI** (Inline Priority Batch, [ui-anti-slop.md](./references/ui-anti-slop.md) Bagian 3c) + depth/3D nyata ([motion-choreography.md](./references/motion-choreography.md) Bagian F); `4C` → grafis UI. `5 Hidup` (atau Mode B) → Living & Reactive Motion ([motion-choreography.md](./references/motion-choreography.md) Bagian E).
 
 ### Tahap 1 — Riset & Routing MCP
 1. Petakan tool via [mcp-routing-protocol.md](./references/mcp-routing-protocol.md): **FigCraft** (`:7979`, auto-launch) untuk kanvas; **Context7** + **Fetch** untuk docs/halaman statis; **`shadcn-ui`** untuk komponen aksesibel; QA browser: **Claude in Chrome** (Claude Code) atau **`chrome-devtools`/`browser-use`** (Antigravity). Tanpa Playwright MCP.
 2. **`ui-ux-pro-max` (opsional, offline):** `search.py "<industri>" --design-system --persist -p "<Nama>"` → `design-system/<slug>/MASTER.md` sebagai masukan; `akhirdepan` meng-override font Top 3, copy budget, zero leakage, motion, FigCraft, ponytail.
 3. **FigCraft Pre-Flight:** bila menyentuh kanvas, cek koneksi; coba auto-launch; bila tetap gagal **STOP** dan kirim pesan standar di protokol.
-4. **Live Inspiration (multi-source):** untuk Mode B/redesign besar atau `3 Ya`, ambil **2–3 referensi dari sumber berbeda** (`motionsites.ai` gratis, `godly.website`, `minimal.gallery`/`siteinspire.com`, `land-book.com`/`curated.design`, `awwwards.com`, `dribbble.com`, `21st.dev`), lebur jadi satu arah orisinal; jangan jiplak satu situs.
+4. **Live Inspiration (multi-source):** untuk Mode B/redesign besar atau `3 Ya`, ambil **2–3 referensi dari sumber berbeda** (`motionsites.ai` gratis, `godly.website`, `minimal.gallery`/`siteinspire.com`, `land-book.com`/`curated.design`, `awwwards.com`, `dribbble.com`, `21st.dev`), lebur jadi satu arah orisinal; jangan jiplak satu situs. Galeri JS-heavy sering kosong lewat `fetch`: bila gagal/hanya indeks, **langsung pindah ke browser tool** (maks 2–3 halaman, [mcp-routing-protocol.md](./references/mcp-routing-protocol.md) Bagian 4).
 
 ### Tahap 2 — Arsitektur Visual & UX
 1. Baca typography, ui-anti-slop, copywriting (**wajib**), ux-psychology.
-2. **Aset kompleks (3D/GLB, sprite, foto realistis, video):** keluarkan **Asset Prompt Pack** di awal build lalu lanjut coding; wiring ke path drop-in dengan fallback. Dilarang mengotomasi web chat AI ber-login.
+2. **Aset kompleks (3D/GLB, sprite, foto realistis, video):** cetak prompt prioritas **inline di chat** sebelum kode UI, sisanya di `ASSETS_PROMPTS.md`; lanjut coding; wiring ke path drop-in dengan fallback. Dilarang mengotomasi web chat AI ber-login.
 3. **Mode A** (Sharp Business/Utility) atau **B** (Creative/Editorial) sesuai Tahap 0; font default **Top 3** (Helvetica, Montserrat, Poppins), escape hatch hanya bila tema kuat tak cocok sans bersih (alasan 1 kalimat di chat), selalu self-host; satu hero centerpiece.
 4. Tolak 12 pola AI Slop. **Zero debug/technical/placeholder leakage:** UI hanya berisi copy pelanggan, bahasa manusia, dalam copy budget.
 5. Terapkan 11 prinsip psikologi, 10 UX hacks, dan Bagian C (`overflow-x: clip`, textarea terkontrol, hero utuh `100svh`, `autocomplete`, `theme-color`).
@@ -74,7 +77,7 @@ Sebelum memilih Mode atau menggambar apa pun, kirim **satu blok menu** (maks 5 p
 ### Tahap 4 — Production QA & Audit
 1. Self-audit 17 skenario produksi + 19 risiko keamanan/legal.
 2. **Aset sementara:** tutup tiap slot aset yang belum ada dengan aset racikan sendiri (nol kotak kosong/`[PLACEHOLDER]`), terpusat di `public/images/` atau `src/data/assets.ts` (easy-swap, `aspect-ratio` terkunci).
-3. Bila server lokal jalan, verifikasi di browser nyata: dark mode, responsif/rotasi, zoom teks besar, empty state, overflow, a11y dasar, console error. **Baca ulang semua teks terlihat**; tidak boleh ada kebocoran dev/debug.
+3. Bila server lokal jalan, verifikasi di browser nyata: **scroll sweep tiap section di Light DAN Dark Mode** (bukan hanya `y = 0`), responsif/rotasi, zoom teks besar, empty state, overflow, a11y dasar, console error. **Baca ulang semua teks terlihat**; tidak boleh ada kebocoran dev/debug.
 
 ---
 
@@ -86,5 +89,6 @@ Sebelum memilih Mode atau menggambar apa pun, kirim **satu blok menu** (maks 5 p
 - [ ] Zero AI Slop, zero debug/placeholder leakage, tanpa testimoni/angka karangan.
 - [ ] Copy dalam budget, ruang kosong 35–45%, satu fokus per layar.
 - [ ] Tiap section punya motion bermakna (`motion/react`), 60fps, `prefers-reduced-motion`; bila `Hidup`: ada scroll-linked + pointer-reactive + ambient idle.
-- [ ] Aset sementara → tabel **Aset yang Diperlukan dari User** di akhir chat; aset kompleks → Pack terkirim (+ `ASSETS_PROMPTS.md`), kode terhubung ke `public/assets/<file>` (zero-rework), tanpa otomasi web chat AI.
+- [ ] Light/Dark parity: semua section (termasuk modal, sticky bar, footer) memakai token semantik, tidak ada yang nyangkut gelap/terang; scroll sweep kedua mode bersih.
+- [ ] Aset sementara → tabel **Aset yang Diperlukan dari User** di akhir chat; `4A/4B` → prompt prioritas tercetak inline sebelum kode (+ `ASSETS_PROMPTS.md` untuk sekunder), kode terhubung ke `public/assets/<file>` (zero-rework), 3D nyata (bukan 2D digeser), tanpa otomasi web chat AI.
 - [ ] Audit 17 edge-case + 19 keamanan/legal lolos; QA browser bersih.

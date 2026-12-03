@@ -45,13 +45,13 @@ Bila FigCraft MCP error koneksi (`ECONNREFUSED`, `Connection refused`, `timeout`
    - **`ui-ux-pro-max` (opsional, offline):** dari root project (tanpa `-I`; script mengimpor modul sebelahnya): `python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "<industri/topik>" --design-system --persist -p "<NamaProject>"` → `design-system/<slug>/MASTER.md` (pola landing, style, palet industri, anti-pattern). Masukan, bukan hukum. **`akhirdepan` selalu override** untuk: font Top 3 (font `MASTER.md`/pairing lain hanya via Escape Hatch di [typography-and-art-direction.md](./typography-and-art-direction.md) atau bila user minta), copy budget & bahasa manusiawi, zero leakage, fisika motion, workflow FigCraft, keringkasan `ponytail`.
 2. **Tahap 2 — Fondasi:** [copywriting-and-whitespace.md](./copywriting-and-whitespace.md) sebelum copy/tata ruang; hormati `modern-web-guidance`; `shadcn-ui` + aturan [ui-anti-slop.md](./ui-anti-slop.md) & [ux-psychology-and-hacks.md](./ux-psychology-and-hacks.md).
 3. **Tahap 3 — Motion:** verifikasi API via Context7/Fetch; terapkan [motion-choreography.md](./motion-choreography.md).
-4. **Tahap 4 — QA browser nyata** (server lokal jalan; Claude in Chrome / `chrome-devtools` / `browser-use`): light & dark; desktop `1440x900`, mobile portrait `390x844`, landscape `844x390`; font `1.5x–2x` & string super panjang; empty/zero/error state; a11y dasar; nol `console.error`, `pageerror`, horizontal overflow (`scrollWidth > clientWidth`).
+4. **Tahap 4 — QA browser nyata** (server lokal jalan; Claude in Chrome / `chrome-devtools` / `browser-use`): light & dark dengan **scroll sweep tiap section** (bukan hanya `y = 0`); desktop `1440x900`, mobile portrait `390x844`, landscape `844x390`; font `1.5x–2x` & string super panjang; empty/zero/error state; a11y dasar; nol `console.error`, `pageerror`, horizontal overflow (`scrollWidth > clientWidth`).
 
 ## 4. SOP Live Inspiration
 
 Dipakai sebelum mendesain halaman baru: **Mode B**, user minta inspirasi, atau Kickoff `Inspirasi = Ya`. Lewati untuk perubahan kecil / Mode A brief jelas.
 
-1. Buka galeri publik gratis via browser tool; **Fetch** hanya untuk halaman statis (situs render-JS lewat browser). Item berbayar/terkunci (crown) dilewati.
+1. Buka galeri publik gratis via browser tool. **Fetch gagal → browser (wajib):** `awwwards.com`, `godly.website`, `minimal.gallery`, `21st.dev`, `motionsites.ai`, dan situs produk JS-heavy sering mengembalikan kerangka kosong/indeks/403 lewat `fetch` mentah. Bila `fetch` gagal, diblokir, atau hanya memberi indeks, **langsung pindah ke browser tool aktif** (`Claude in Chrome` / `browser-use` / `chrome-devtools`; maks 2–3 halaman cepat: hero, tipografi, palet, ritme scroll) agar 2–3 inspirasi nyata benar-benar tercapai; dilarang berhenti di 1 referensi atau mengarang yang tak terbaca. Item berbayar/terkunci (crown) dilewati.
 2. **Multi-Source Synthesis:** **2–3 referensi dari sumber berbeda** (jangan hanya satu item `motionsites.ai`):
 
    | Sumber | Ambil untuk |

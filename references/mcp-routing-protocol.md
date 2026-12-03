@@ -52,6 +52,8 @@ Bila FigCraft MCP error koneksi (`ECONNREFUSED`, `Connection refused`, `timeout`
 Dipakai sebelum mendesain halaman baru: **Mode B**, user minta inspirasi, atau Kickoff `Inspirasi = Ya`. Lewati untuk perubahan kecil / Mode A brief jelas.
 
 1. Buka galeri publik gratis via browser tool. **Fetch gagal → browser (wajib):** `awwwards.com`, `godly.website`, `minimal.gallery`, `21st.dev`, `motionsites.ai`, dan situs produk JS-heavy sering mengembalikan kerangka kosong/indeks/403 lewat `fetch` mentah. Bila `fetch` gagal, diblokir, atau hanya memberi indeks, **langsung pindah ke browser tool aktif** (`Claude in Chrome` / `browser-use` / `chrome-devtools`; maks 2–3 halaman cepat: hero, tipografi, palet, ritme scroll) agar 2–3 inspirasi nyata benar-benar tercapai; dilarang berhenti di 1 referensi atau mengarang yang tak terbaca. Item berbayar/terkunci (crown) dilewati.
+   - **Human-Assist Escalation (jalur terakhir):** bila `fetch` **dan** browser tool sama-sama mentok (Cloudflare/CAPTCHA, login-wall, tombol "Copy Prompt"/snippet komponen di `21st.dev`, `motionsites.ai`, `dribbble.com` tak bisa diakses otomatis), **dilarang** diam-diam menyerah, menurunkan desain jadi generik, atau menembus CAPTCHA/login.
+   - Beri tahu user singkat & spesifik: **URL persisnya**, **yang dibutuhkan** (copy-paste prompt/kode komponen atau 1–2 screenshot referensi), lalu tawarkan lanjut tugas paralel non-blocking selagi menunggu kiriman user.
 2. **Multi-Source Synthesis:** **2–3 referensi dari sumber berbeda** (jangan hanya satu item `motionsites.ai`):
 
    | Sumber | Ambil untuk |
